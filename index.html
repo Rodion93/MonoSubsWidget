@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mono Subs Widget</title>
+
+    <link rel="stylesheet" href="styles.css?v=1.1">
+
+    <script src="config.js" defer></script>
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <div class="widget-container">
+        <div class="qr-code-wrapper">
+            <div class="qr-code-inner">
+                <img src="./icons/qr-code.svg" />
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <h1 class="title">Підписники</h1>
+
+            <div class="progress-bar">
+                <div id="bar-fill" class="bar-fill"></div>
+
+                <div class="bar-stats">
+                    <span id="counter-current" class="collected-amount">0</span>
+                    <span id="counter-current-progress" class="progress-percent">(0 %)</span>
+                </div>
+            </div>
+
+            <div class="target-stats-bar">
+                <div class="target-stats">
+                    <span class="start-amount">0</span>
+                </div>
+                <div class="target-stats">
+                    <span class="goal-amount">200</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

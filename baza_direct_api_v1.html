@@ -24,14 +24,12 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            /* Видаліть фон body, щоб віджет був прозорим в OBS */
-            /* background-color: #e0e0e0; */
         }
 
         .widget-container {
             background: var(--bg-gradient);
             border-radius: 12px;
-            padding: 16px 20px;
+            padding: 8px 20px;
             width: 580px;
             display: flex;
             align-items: flex-start;
@@ -107,12 +105,22 @@
             margin-left: 5px;
         }
 
-        .target-stats {
+        .target-stats-bar {
             display: flex;
             justify-content: space-between;
-            font-size: 0.95rem;
+            position: absolute;
+            flex: 1;
+            width: 100%;
+            top: 50%;
+            transform: translate(0%, -50%);
+            font-size: 1.1rem;
             color: var(--target-text-color);
-            font-weight: 500;
+            font-weight: bold;
+        }
+
+        .target-stats {
+            z-index: 2;
+            padding-inline: 8px;
         }
     </style>
 </head>
@@ -125,13 +133,14 @@
             <div class="progress-bar">
                 <div id="bar-fill" class="bar-fill"></div>
 
-                <div>
+                <div class="bar-stats">
+                    <span id="counter-current" class="collected-amount">0</span>
+                    <span id="counter-current-progress" class="progress-percent">(0 %)</span>
+                </div>
+
+                <div class="target-stats-bar">
                     <div class="target-stats">
                         <span class="start-amount">0</span>
-                    </div>
-                    <div class="bar-stats">
-                        <span id="counter-current" class="collected-amount">0</span>
-                        <span id="counter-current-progress" class="progress-percent">(0 %)</span>
                     </div>
                     <div class="target-stats">
                         <span class="goal-amount">200</span>

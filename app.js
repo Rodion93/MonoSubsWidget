@@ -5,10 +5,14 @@ function renderUI(currentSubs) {
     const currentEl = document.getElementById('counter-current');
     const fillEl = document.getElementById('bar-fill');
     const progressEl = document.getElementById('counter-current-progress');
+    const goalEl = document.getElementById('subs-goal');
 
     if (currentEl) currentEl.innerText = currentSubs;
     if (fillEl) fillEl.style.width = safePercent + "%";
     if (progressEl) progressEl.innerText = "(" + safePercent + " %)";
+    if (goalEl?.innerText !== CONFIG.SUB_GOAL.toString()) {
+        goalEl.innerText = CONFIG.SUB_GOAL;
+    }
 }
 
 function loadFromCacheAndRender() {
